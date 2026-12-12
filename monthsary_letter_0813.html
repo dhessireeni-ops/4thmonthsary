@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9df">
+<title>for alexis, from dhessiree ♡</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap');
+
+  :root {
+    --cream: #fff8eb;
+    --paper: #fff9e9;
+    --pink: #eaa8b8;
+    --rose: #c96f88;
+    --deep: #744452;
+    --ink: #55434a;
+    --line: #ead7c9;
+    --sage: #b9c9aa;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    background:
+      radial-gradient(circle at 12% 12%, #fffaf1 0 5%, transparent 28%),
+      radial-gradient(circle at 90% 80%, #f5d8d9 0 3%, transparent 30%),
+      repeating-linear-gradient(0deg, transparent 0 44px, rgba(213,177,165,.12) 45px 46px),
+      #f8e9df;
+    overflow-x: hidden;
+  }
+
+  button { font: inherit; cursor: pointer; }
+  .screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+  }
+
+  .lock-card {
+    width: min(390px, 100%);
+    padding: 24px 22px 26px;
+    border: 1px solid #fff;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #fff8f5, #f6dce1 65%, #f1cbd4);
+    box-shadow: 0 20px 50px rgba(123, 76, 87, .18), inset 0 0 0 5px rgba(255,255,255,.45);
+    text-align: center;
+    position: relative;
+  }
+
+  .ribbon {
+    display: inline-block;
+    padding: 8px 17px;
+    margin-bottom: 13px;
+    color: #fffaf1;
+    background: #61775c;
+    border-radius: 5px 5px 13px 13px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .lock-card h1 {
+    margin: 3px 0 6px;
+    font: 600 29px 'Playfair Display', serif;
+    color: #865466;
+  }
+  .lock-card .sub {
+    margin: 0 0 21px;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #9a7180;
+  }
+
+  .tiny-icons { font-size: 22px; letter-spacing: 12px; margin: 0 0 17px 12px; }
+  .pin-display {
+    height: 47px;
+    width: 190px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.65);
+    border: 1px solid #e6c5ce;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    color: #9c6177;
+    font-size: 23px;
+    letter-spacing: 5px;
+  }
+  .pin-dot { width: 10px; height: 10px; border-radius: 50%; background: #dfb5c1; }
+  .pin-dot.filled { background: #a95f79; box-shadow: 0 0 0 4px #f4dce3; }
+
+  .keypad {
+    width: min(250px, 100%);
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 14px;
+  }
+  .key {
+    min-height: 42px;
+    border: 1px solid #d8aab8;
+    border-radius: 18px;
+    background: linear-gradient(#fff9f6, #f3dce2);
+    color: #79515e;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 3px 0 #d4a4b2;
+    transition: transform .12s;
+  }
+  .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #d4a4b2; }
+  .key.blank { visibility: hidden; }
+
+  .actions { display: flex; justify-content: center; gap: 13px; margin-top: 5px; }
+  .action {
+    width: 72px; height: 51px;
+    border: 2px solid rgba(125,73,88,.22);
+    border-radius: 17px;
+    font-size: 25px;
+    font-weight: 700;
+    box-shadow: 0 4px 0 rgba(126,76,89,.18);
+  }
+  .clear { background: #f4b9c1; color: #a94f61; }
+  .zero { background: #f6df9e; color: #a77b2e; }
+  .check { background: #c5d9b4; color: #58744e; }
+  .hint { min-height: 18px; margin: 17px 0 0; font-size: 12px; color: #a05e76; }
+
+  /* flower transition */
+  .bloom-screen {
+    position: fixed; inset: 0; z-index: 10;
+    display: none; place-items: center;
+    background: radial-gradient(circle, #fff9ed, #f3d5dc 75%);
+    overflow: hidden;
+  }
+  .bloom-screen.active { display: grid; }
+  .bloom-wrap { position: relative; width: 240px; height: 240px; }
+  .bloom-center {
+    position: absolute; width: 55px; height: 55px; left: 92px; top: 92px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1a8, #d9a65b);
+    box-shadow: 0 0 25px #f6d995;
+    z-index: 2; transform: scale(0);
+  }
+  .petal {
+    position: absolute; left: 85px; top: 28px;
+    width: 70px; height: 105px;
+    border-radius: 55% 55% 48% 48%;
+    transform-origin: 35px 92px;
+    background: linear-gradient(145deg, #fff6f0, #e99eb7 75%);
+    border: 1px solid rgba(255,255,255,.8);
+    opacity: 0;
+    box-shadow: inset 7px 5px 12px rgba(255,255,255,.55);
+  }
+  .petal:nth-child(1) { transform: rotate(0deg) scale(.1); }
+  .petal:nth-child(2) { transform: rotate(45deg) scale(.1); }
+  .petal:nth-child(3) { transform: rotate(90deg) scale(.1); }
+  .petal:nth-child(4) { transform: rotate(135deg) scale(.1); }
+  .petal:nth-child(5) { transform: rotate(180deg) scale(.1); }
+  .petal:nth-child(6) { transform: rotate(225deg) scale(.1); }
+  .petal:nth-child(7) { transform: rotate(270deg) scale(.1); }
+  .petal:nth-child(8) { transform: rotate(315deg) scale(.1); }
+  .bloom-screen.active .petal { animation: bloom 1.25s cubic-bezier(.2,.8,.2,1) forwards; }
+  .bloom-screen.active .petal:nth-child(2) { animation-delay: .08s; }
+  .bloom-screen.active .petal:nth-child(3) { animation-delay: .16s; }
+  .bloom-screen.active .petal:nth-child(4) { animation-delay: .24s; }
+  .bloom-screen.active .petal:nth-child(5) { animation-delay: .32s; }
+  .bloom-screen.active .petal:nth-child(6) { animation-delay: .40s; }
+  .bloom-screen.active .petal:nth-child(7) { animation-delay: .48s; }
+  .bloom-screen.active .petal:nth-child(8) { animation-delay: .56s; }
+  .bloom-screen.active .bloom-center { animation: centerIn .7s 1s forwards; }
+  .bloom-message {
+    position: absolute; top: calc(50% + 155px); width: 100%; text-align: center;
+    color: #946174; font: italic 18px 'Playfair Display', serif;
+    opacity: 0; animation: fadeIn .7s 1.6s forwards;
+  }
+  @keyframes bloom {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 1; transform: rotate(var(--rot, 0deg)) scale(1); }
+  }
+  .petal:nth-child(1) { --rot: 0deg; }
+  .petal:nth-child(2) { --rot: 45deg; }
+  .petal:nth-child(3) { --rot: 90deg; }
+  .petal:nth-child(4) { --rot: 135deg; }
+  .petal:nth-child(5) { --rot: 180deg; }
+  .petal:nth-child(6) { --rot: 225deg; }
+  .petal:nth-child(7) { --rot: 270deg; }
+  .petal:nth-child(8) { --rot: 315deg; }
+  @keyframes centerIn { to { transform: scale(1); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* letter page */
+  .letter-screen { display: none; padding: 28px 14px 50px; }
+  .letter-screen.show { display: block; animation: pageIn .8s ease both; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .top-tabs {
+    width: min(620px, 100%); margin: 0 auto 14px;
+    padding: 13px 20px; border-radius: 40px;
+    background: rgba(255,255,255,.76); border: 1px solid #fff;
+    display: flex; justify-content: space-around; gap: 8px;
+    color: #896b72; font-size: 10px; letter-spacing: 1.5px;
+    box-shadow: 0 5px 18px rgba(130,86,91,.08);
+  }
+  .top-tabs span { padding: 8px 10px; }
+  .top-tabs span:last-child { background: #fff7f2; border-radius: 30px; }
+  .letter-card {
+    width: min(510px, 100%);
+    margin: 0 auto;
+    padding: 24px 23px 32px;
+    border: 1px solid #fff;
+    border-radius: 34px;
+    background:
+      repeating-linear-gradient(0deg, rgba(194,164,128,.09) 0 1px, transparent 1px 7px),
+      linear-gradient(135deg, #fff9e9, #fff4dd);
+    box-shadow: 0 20px 45px rgba(123, 76, 87, .16), inset 0 0 0 6px rgba(255,255,255,.42);
+    position: relative;
+  }
+  .eyebrow { margin: 4px 0 8px; color: #a16d79; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+  h2 { margin: 0 0 18px; color: #5e6950; font: 500 32px 'Playfair Display', serif; }
+  .music-player {
+    display: flex; align-items: center; gap: 12px;
+    width: fit-content; max-width: 100%;
+    padding: 9px 14px 9px 10px; margin: 0 auto 22px;
+    border-radius: 35px; background: #fffdf7;
+    border: 1px solid #e8d7c9; box-shadow: 0 4px 12px rgba(95,69,63,.1);
+  }
+  .record {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: radial-gradient(circle, #f5c3d0 0 12%, #a84e70 13% 22%, #29262a 23% 100%);
+    border: 3px solid #393036; position: relative; flex: 0 0 auto;
+  }
+  .record:after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff2e8; left: 14px; top: 14px; }
+  .music-copy { min-width: 0; text-align: left; }
+  .music-copy small { display: block; color: #a77a82; font-size: 8px; letter-spacing: 1.7px; }
+  .music-copy strong { display: block; font: italic 14px 'Playfair Display', serif; color: #66525a; white-space: nowrap; }
+  .play-button {
+    border: 0; background: #3d3034; color: white; border-radius: 50%;
+    width: 32px; height: 32px; flex: 0 0 auto; font-size: 13px;
+  }
+  .tape {
+    width: min(310px, 100%); margin: 0 auto 24px; padding: 12px;
+    border-radius: 17px; background: linear-gradient(145deg, #efb1c1, #d887a0);
+    border: 3px solid #f9d9df; box-shadow: 0 7px 0 #c97991, 0 12px 18px rgba(121,76,87,.12);
+  }
+  .tape-label { padding: 8px 10px 12px; border-radius: 9px; background: repeating-linear-gradient(45deg,#f9e8d7 0 8px,#f2d7d1 8px 16px); border: 1px solid #d995a4; text-align: center; }
+  .tape-label span { display: inline-block; padding: 4px 17px; border-radius: 20px; background: #fff6e7; font: italic 13px 'Playfair Display',serif; }
+  .tape-window { height: 40px; width: 70%; margin: 10px auto 0; border-radius: 8px; background: #4c3940; display: flex; align-items: center; justify-content: space-around; }
+  .reel { width: 28px; height: 28px; border-radius: 50%; border: 5px dotted #e9b9bf; background: #b56e82; }
+  .tape-caption { margin: 0 0 25px; text-align: center; font: italic 14px 'Playfair Display',serif; color: #82756a; }
+  .note {
+    padding: 22px 20px; border-radius: 4px;
+    background: #fff0bf; box-shadow: 0 5px 15px rgba(113,84,59,.08);
+    color: #5e514b; font: italic 15px/1.85 'Playfair Display', serif;
+    white-space: normal;
+  }
+  .note-label { margin: 0 0 12px; color: #a37d53; font: 600 9px 'DM Mono', monospace; letter-spacing: 2px; }
+  .note p { margin: 0 0 19px; }
+  .note p:last-child { margin-bottom: 0; }
+  .signature { margin-top: 22px; text-align: right; color: #986778; font: italic 20px 'Playfair Display',serif; }
+  .bottom-mark { text-align: center; margin: 22px 0 0; color: #b17d89; font-size: 12px; letter-spacing: 5px; }
+  .hearts { position: fixed; pointer-events: none; inset: 0; overflow: hidden; z-index: -1; }
+  .hearts span { position: absolute; color: rgba(199,119,145,.22); font-size: 23px; animation: float 9s linear infinite; }
+  .hearts span:nth-child(1) { left: 7%; top: 20%; }
+  .hearts span:nth-child(2) { left: 88%; top: 30%; animation-delay: 2s; }
+  .hearts span:nth-child(3) { left: 14%; top: 80%; animation-delay: 4s; }
+  .hearts span:nth-child(4) { left: 80%; top: 75%; animation-delay: 1s; }
+  @keyframes float { 0% { transform: translateY(20px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-100px) rotate(25deg); opacity: 0; } }
+
+  .error { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  @media (max-width: 420px) {
+    .letter-card { padding: 21px 16px 25px; }
+    .note { padding: 19px 16px; font-size: 14px; line-height: 1.8; }
+    h2 { font-size: 29px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true"><span>♡</span><span>✧</span><span>♡</span><span>✿</span></div>
+
+<main>
+  <section class="screen" id="lockScreen">
+    <div class="lock-card" id="lockCard">
+      <div class="ribbon">for you, always</div>
+      <div class="tiny-icons">♡ ✧ ♡</div>
+      <h1>a little surprise</h1>
+      <p class="sub">a letter for alexis, from dhessiree</p>
+      <div class="pin-display" id="pinDisplay" aria-label="four digit passcode">
+        <i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i>
+      </div>
+      <div class="keypad">
+        <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+        <button class="key" data-key="*">*</button><button class="key" data-key="0">0</button><button class="key" data-key="#">#</button>
+      </div>
+      <div class="actions">
+        <button class="action clear" id="clearBtn" aria-label="clear">×</button>
+        <button class="action zero" id="backBtn" aria-label="delete last digit">○</button>
+        <button class="action check" id="checkBtn" aria-label="check passcode">✓</button>
+      </div>
+      <p class="hint" id="hint">enter the little code you know ♡</p>
+    </div>
+  </section>
+
+  <section class="bloom-screen" id="bloomScreen" aria-hidden="true">
+    <div class="bloom-wrap">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="bloom-center"></div>
+    </div>
+    <div class="bloom-message">a little flower, for my favorite person ♡</div>
+  </section>
+
+  <section class="letter-screen" id="letterScreen">
+    <nav class="top-tabs"><span>LOCK</span><span>INTRO</span><span>SURFACE</span></nav>
+    <article class="letter-card">
+      <p class="eyebrow">for alexis · from dhessiree</p>
+      <h2>songs for you</h2>
+
+      <div class="music-player">
+        <div class="record" id="record"></div>
+        <div class="music-copy"><small>OUR SONG</small><strong>the only exception</strong></div>
+        <button class="play-button" id="playBtn" aria-label="play song">▶</button>
+      </div>
+
+      <div class="tape" aria-label="pink cassette illustration">
+        <div class="tape-label">
+          <span>songs for you</span>
+          <div class="tape-window"><i class="reel"></i><i class="reel"></i></div>
+        </div>
+      </div>
+      <p class="tape-caption">a little soundtrack for my favorite human.</p>
+
+      <div class="note">
+        <div class="note-label">LINER NOTE</div>
+        <p>wow, i genuinely cannot comprehend how we've been through so much together already. it feels like yesterday when everything was still new between us, and now look at us, still willingly putting up with each other. quite a questionable decision on both of us really. ambot ngano pud.</p>
+
+        <p>in the time we've spent together, i've gotten to know so many little things about you, and somehow, every little of it gives me another reason to fall in love with you. i love how expressive you are, how you never hesitate to show me what you feel, and how you make even the smallest things feel worth sharing. i adore how you support me in the things i've always wanted to do. you encourage me instead of making fun of me, even when my ideas are questionable or when i'm being particularly ridiculous. thank you for never making me feel foolish for being excited about something. you have no idea how much that means to me.</p>
+
+        <p>i hope you know how much i appreciate having someone like you beside me. someone who listens to my chikas, tolerates my occasional nonsense, and somehow manages to make ordinary days feel a little more special. i hope i give you the same comfort and encouragement you give me. i want to be someone you feel safe sharing your thoughts with, someone who celebrates your achievements, listens to your frustrations, and stays even when things aren't as easy or pretty as we'd like them to be. always remember that when you don't feel like yourself, im always here.</p>
+
+        <p>i want so many more of them with you. i'd like to keep choosing you through all the ordinary. preferably without either of us developing the urge to strangle the other over something stupid, but i suppose that's part of the experience. hehe id strangle you still tho for fun perhaps.</p>
+
+        <p>i don't know what every chapter ahead of us will look like, but i know i want you in them. i want to keep learning about you and loving you in ways that make you feel appreciated every single day. i hope we never lose the excitement of having each other, even when months turn into years.</p>
+
+        <p>happy monthsary, my baby. thank you for being you, for being here, and for making loving you such a wonderful experience. i love you more than my words will ever manage to explain. i love you.</p>
+        <div class="signature">always yours, ♡</div>
+      </div>
+      <div class="bottom-mark">♡ &nbsp; ✧ &nbsp; ♡ &nbsp; ✧ &nbsp; ♡</div>
+    </article>
+  </section>
+</main>
+
+<!-- The official Paramore video supplies the song audio. Playback starts after the passcode button is pressed. -->
+<div id="youtubePlayer" style="position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;overflow:hidden" aria-hidden="true"></div>
+
+<script>
+  const correctPin = "0813";
+  let enteredPin = "";
+  const dots = [...document.querySelectorAll(".pin-dot")];
+  const hint = document.getElementById("hint");
+  const lockCard = document.getElementById("lockCard");
+  const bloom = document.getElementById("bloomScreen");
+  const letter = document.getElementById("letterScreen");
+  const playerHost = document.getElementById("youtubePlayer");
+  let songStarted = false;
+
+  function updatePin() {
+    dots.forEach((dot, index) => dot.classList.toggle("filled", index < enteredPin.length));
+  }
+  function addDigit(value) {
+    if (enteredPin.length < 4 && /^[0-9]$/.test(value)) {
+      enteredPin += value;
+      updatePin();
+      hint.textContent = "one more little step ♡";
+    }
+  }
+  document.querySelectorAll("[data-key]").forEach(button => {
+    button.addEventListener("click", () => addDigit(button.dataset.key));
+  });
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    enteredPin = "";
+    updatePin();
+    hint.textContent = "enter the little code you know ♡";
+  });
+  document.getElementById("backBtn").addEventListener("click", () => {
+    enteredPin = enteredPin.slice(0, -1);
+    updatePin();
+  });
+
+  function startSong() {
+    if (songStarted) return;
+    songStarted = true;
+    const frame = document.createElement("iframe");
+    frame.title = "Paramore, The Only Exception";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.src = "https://www.youtube-nocookie.com/embed/-J7J_IWUhls?autoplay=1&loop=1&playlist=-J7J_IWUhls";
+    frame.width = "1";
+    frame.height = "1";
+    frame.style.border = "0";
+    playerHost.appendChild(frame);
+    document.getElementById("playBtn").textContent = "Ⅱ";
+    document.getElementById("record").style.animation = "spin 3s linear infinite";
+  }
+
+  function openLetter() {
+    if (enteredPin !== correctPin) {
+      hint.textContent = enteredPin.length === 4 ? "not quite, try again sweetheart ♡" : "enter all four digits first ♡";
+      lockCard.classList.remove("error");
+      void lockCard.offsetWidth;
+      lockCard.classList.add("error");
+      if (enteredPin.length === 4) {
+        enteredPin = "";
+        updatePin();
+      }
+      return;
+    }
+    startSong();
+    document.getElementById("lockScreen").style.display = "none";
+    bloom.classList.add("active");
+    bloom.setAttribute("aria-hidden", "false");
+    setTimeout(() => {
+      bloom.classList.remove("active");
+      bloom.style.display = "none";
+      letter.classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 2600);
+  }
+  document.getElementById("checkBtn").addEventListener("click", openLetter);
+  document.getElementById("playBtn").addEventListener("click", () => {
+    if (!songStarted) {
+      startSong();
+      return;
+    }
+    const frame = playerHost.querySelector("iframe");
+    if (frame) {
+      // Reloading the embed toggles back to playback if the browser paused it.
+      frame.src = frame.src;
+    }
+  });
+
+  const style = document.createElement("style");
+  style.textContent = "@keyframes spin { to { transform: rotate(360deg); } }";
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
